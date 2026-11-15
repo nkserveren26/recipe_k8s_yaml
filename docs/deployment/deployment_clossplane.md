@@ -42,6 +42,26 @@ NAME      	NAMESPACE        	REVISION	UPDATED                                	ST
 crossplane	crossplane-system	1       	2026-11-13 07:20:51.870899356 +0900 JST	deployed	crossplane-2.4.3	2.4.3
 ```
 
+AWS Provider インストール用マニフェストを作成。
+```yaml
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: crossplane-contrib-provider-aws-s3-s3
+spec:
+  package: xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.9.0
+  ignoreCrossplaneConstraints: false
+  packagePullPolicy: IfNotPresent
+  revisionActivationPolicy: Automatic
+  revisionHistoryLimit: 1
+  skipDependencyResolution: false
+
+```
+
+AWS Provider 用マニフェストを Kubernetes に適用。
+```bash
+kubectl apply -f provider-aws.yaml
+```
 
 
 
