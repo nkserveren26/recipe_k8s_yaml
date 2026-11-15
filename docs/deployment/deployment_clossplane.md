@@ -63,6 +63,16 @@ AWS Provider 用マニフェストを Kubernetes に適用。
 kubectl apply -f provider-aws.yaml
 ```
 
+2 つの Provider が起動していることを確認。
+S3 Provider は、2つ目のプロバイダーである「crossplane-contrib-provider-family-aws」をインストールする。  
+この Provider は、すべての AWS ファミリープロバイダーにわたる AWS への認証を管理する。
+```bash
+$ kubectl get provider
+NAME                                     INSTALLED   HEALTHY   PACKAGE                                                            AGE
+crossplane-contrib-provider-aws-s3-s3    True        True      xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.9.0       15h
+crossplane-contrib-provider-family-aws   True        True      xpkg.crossplane.io/crossplane-contrib/provider-family-aws:v2.9.0   15h
+```
+
 
 
 ## 参考資料
