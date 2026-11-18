@@ -19,6 +19,8 @@ $ helm repo add \
 crossplane-stable https://charts.crossplane.io/stable
 ```
 
+## Crossplane インストール
+
 Install the Crossplane components
 ```bash
 $ helm install crossplane \
@@ -41,6 +43,8 @@ helm list -n crossplane-system
 NAME      	NAMESPACE        	REVISION	UPDATED                                	STATUS  	CHART           	APP VERSION
 crossplane	crossplane-system	1       	2026-11-13 07:20:51.870899356 +0900 JST	deployed	crossplane-2.4.3	2.4.3
 ```
+
+## AWS Provider インストール
 
 AWS Provider インストール用マニフェストを作成。
 ```yaml
@@ -72,6 +76,18 @@ NAME                                     INSTALLED   HEALTHY   PACKAGE          
 crossplane-contrib-provider-aws-s3-s3    True        True      xpkg.crossplane.io/crossplane-contrib/provider-aws-s3:v2.9.0       15h
 crossplane-contrib-provider-family-aws   True        True      xpkg.crossplane.io/crossplane-contrib/provider-family-aws:v2.9.0   15h
 ```
+
+## AWS 認証設定
+
+AWS ID プロバイダーを作成。  
+IAM > Identity Providers > Add Provider
+
+Select OpenID Connect. 
+Enter Provider URL: https://proidc.upbound.io. 
+Set Audience: sts.amazonaws.com
+
+![alt text](image.png)
+
 
 
 
