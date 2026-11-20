@@ -116,6 +116,34 @@ kubectl apply -f provider-aws-config.yaml
 ```
 
 
+S3 Bucket を作成する。
+S3 Bucket を作成する Managed Resource は以下。
+```yaml
+apiVersion: s3.aws.m.upbound.io/v1beta1
+kind: Bucket
+metadata:
+  namespace: default
+  generateName: crossplane-bucket-
+spec:
+  forProvider:
+    region: us-east-2
+```
+
+上記 Managed Resource のマニフェストを適用。
+```bash
+kubectl create -f https://docs.crossplane.io/latest/manifests/get-started/managed-resources/bucket.yaml
+```
+
+S3 Bucket の Managed Resource が作成されていることを確認。
+```bash
+$ kubectl get bucket
+NAME                      SYNCED   READY   EXTERNAL-NAME             AGE
+crossplane-bucket-vc5cl   True     False   crossplane-bucket-vc5cl   10s
+```
+
+AWS コンソール上で S3 Bucket が作成されていることを確認。
+![alt text](image-1.png)
+
 
 ## 参考資料
 https://docs.crossplane.io/latest/packages/providers/
