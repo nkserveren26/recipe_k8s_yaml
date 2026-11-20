@@ -78,15 +78,22 @@ crossplane-contrib-provider-family-aws   True        True      xpkg.crossplane.i
 ```
 
 ## AWS 認証設定
+Crossplaneで使う用にアクセスキーを作成。
 
-AWS ID プロバイダーを作成。  
-IAM > Identity Providers > Add Provider
+作成したアクセスキーをテキストファイルに保存。
 
-Select OpenID Connect. 
-Enter Provider URL: https://proidc.upbound.io. 
-Set Audience: sts.amazonaws.com
+```
+[default]
+aws_access_key_id = 
+aws_secret_access_key = 
+```
 
-![alt text](image.png)
+アクセスキーを格納する Secret を作成。
+```bash
+kubectl create secret generic aws-secret \
+  --namespace=crossplane-system \
+  --from-file=creds=./credential.ini
+```
 
 
 
