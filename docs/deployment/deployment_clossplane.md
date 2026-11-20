@@ -111,6 +111,10 @@ spec:
       key: creds
 ```
 
+```bash
+kubectl apply -f provider-aws-config.yaml
+```
+
 
 
 ## 参考資料
