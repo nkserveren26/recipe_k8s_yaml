@@ -95,7 +95,21 @@ kubectl create secret generic aws-secret \
   --from-file=creds=./credential.ini
 ```
 
-
+ClusterProviderConfigの作成。
+このリソースに、AWS認証情報をどこから読み込むかを設定する。
+```yaml
+apiVersion: aws.m.upbound.io/v1beta1
+kind: ClusterProviderConfig
+metadata:
+  name: default
+spec:
+  credentials:
+    source: Secret
+    secretRef:
+      namespace: crossplane-system
+      name: aws-secret
+      key: creds
+```
 
 
 
