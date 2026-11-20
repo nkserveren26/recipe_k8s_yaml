@@ -98,5 +98,6 @@ kubectl create secret generic aws-secret \
 
 
 
+
 ## 参考資料
 https://docs.crossplane.io/latest/packages/providers/
