@@ -1,12 +1,12 @@
 apiVersion: apiextensions.crossplane.io/v1
 kind: CompositeResourceDefinition
 metadata:
-  name: xs3bucket.s3bucket.example.org
+  name: s3buckets.example.org
 spec:
-  group: s3bucket.example.org
+  group: example.org
   names:
     kind: XS3Bucket
-    plural: xs3bucket
+    plural: s3buckets
   claimNames:
     kind: S3Bucket
     plural: s3bucket
