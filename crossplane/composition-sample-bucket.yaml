@@ -10,21 +10,13 @@ spec:
     apiVersion: s3buckets.example.org/v1alpha1
     kind: XS3Bucket
   resources:
-  - name: cloudsqlinstance
+  - name: s3bucket
     base:
-      apiVersion: database.gcp.crossplane.io/v1beta1
-      kind: CloudSQLInstance
+      apiVersion: s3.aws.m.upbound.io/v1beta1
+      kind: Bucket
       spec:
         forProvider:
-          databaseVersion: POSTGRES_12
-          region: us-central1
-          settings:
-            tier: db-custom-1-3840
-            dataDiskType: PD_SSD
-            ipConfiguration:
-              ipv4Enabled: true
-              authorizedNetworks:
-                - value: "0.0.0.0/0"
+          region: "ap-northeast-1"
     patches: #★2
     - type: FromCompositeFieldPath
       fromFieldPath: spec.parameters.storageGB
