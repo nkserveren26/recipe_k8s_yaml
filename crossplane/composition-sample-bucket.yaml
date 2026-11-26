@@ -17,7 +17,7 @@ spec:
       spec:
         forProvider:
           region: "ap-northeast-1"
-    patches: #★2
+    patches:
     - type: FromCompositeFieldPath
       fromFieldPath: spec.parameters.storageGB
       toFieldPath: spec.forProvider.settings.dataDiskSizeGb
