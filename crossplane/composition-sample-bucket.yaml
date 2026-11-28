@@ -19,5 +19,5 @@ spec:
           region: "ap-northeast-1"
     patches:
     - type: FromCompositeFieldPath
-      fromFieldPath: spec.parameters.storageGB
-      toFieldPath: spec.forProvider.settings.dataDiskSizeGb
+      fromFieldPath: spec.parameters.bucketName
+      toFieldPath: spec.forProvider.tags.Name
