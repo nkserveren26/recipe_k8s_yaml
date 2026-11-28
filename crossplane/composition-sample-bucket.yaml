@@ -20,4 +20,4 @@ spec:
     patches:
     - type: FromCompositeFieldPath
       fromFieldPath: spec.parameters.bucketName
-      toFieldPath: spec.forProvider.tags.Name
+      toFieldPath: metadata.annotations[crossplane.io/external-name]
