@@ -1,0 +1,11 @@
+apiVersion: s3buckets.example.org/v1alpha1
+kind: XS3Bucket
+metadata:
+  name: my-s3-bucket
+  namespace: default
+spec:
+  crossplane:
+    compositionRef:
+      name: composition-s3-secure
+  parameters:
+    bucketName: my-sample-bucket-kn1130
