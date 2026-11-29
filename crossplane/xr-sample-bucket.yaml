@@ -6,6 +6,6 @@ metadata:
 spec:
   crossplane:
     compositionRef:
-      name: composition-s3-secure
+      name: composition-s3-sample
   parameters:
     bucketName: my-sample-bucket-kn1130
