@@ -1,8 +1,12 @@
 ## Composition Function のインストール
-Crossplane v2 では、Composition Function を使用して Composite Resource を作成する。
-そのため、Composite Resource を通して各パブリッククラウドのリソースを含む Kubernetes リソースを作成するには、Composition Function をインストールする必要がある。
+Crossplane v2では、Composition Functionを使用してComposite Resource（XR）からManaged Resource（MR）などのKubernetesリソースを構成する。
 
-以下の yaml は、yaml ベースで定義した Composite Resource をインプットとして受け取り、Crossplane に渡す役割を担う patch and transform の Function。
+Composition Functionは、CrossplaneからXRやCompositionに関する情報を受け取り、作成・更新するリソースのDesired State（望ましい状態）を生成してCrossplaneに返す役割を担う。
+
+今回は、YAML形式でManaged Resourceを定義し、XRのパラメータを反映させることができる function-patch-and-transform をインストールする。
+
+以下はFunctionをインストールするためのマニフェスト。
+
 ```yaml
 apiVersion: pkg.crossplane.io/v1
 kind: Function
