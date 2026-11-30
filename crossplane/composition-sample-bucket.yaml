@@ -9,15 +9,23 @@ spec:
   compositeTypeRef: 
     apiVersion: s3buckets.example.org/v1alpha1
     kind: XS3Bucket
-  resources:
-  - name: s3bucket
-    base:
-      apiVersion: s3.aws.m.upbound.io/v1beta1
-      kind: Bucket
-      spec:
-        forProvider:
-          region: "ap-northeast-1"
-    patches:
-    - type: FromCompositeFieldPath
-      fromFieldPath: spec.parameters.bucketName
-      toFieldPath: metadata.annotations[crossplane.io/external-name]
+  mode: Pipeline
+  pipeline:
+    - step: patch-and-transform
+      functionRef:
+        name: function-patch-and-transform
+      input:
+        apiVersion: pt.fn.crossplane.io/v1beta1
+        kind: Resources
+        resources:
+          - name: s3bucket
+            base:
+              apiVersion: s3.aws.m.upbound.io/v1beta1
+              kind: Bucket
+              spec:
+                forProvider:
+                  region: ap-northeast-1
+            patches:
+              - type: FromCompositeFieldPath
+                fromFieldPath: spec.parameters.bucketName
+                toFieldPath: metadata.annotations[crossplane.io/external-name]
