@@ -80,3 +80,19 @@ spec:
                 fromFieldPath: spec.parameters.bucketName
                 toFieldPath: metadata.annotations[crossplane.io/external-name]
 ```
+
+Composition を Kubernetes クラスターに適用
+```bash
+$ kubectl apply -f composition-sample-bucket.yaml 
+composition.apiextensions.crossplane.io/composition-s3-sample created
+norio@kubenode:~/crossplane_s3$ 
+```
+
+Composition が作成されたことを確認。
+```bash
+$ kubectl get composition
+NAME                    XR-KIND     XR-APIVERSION                    AGE
+composition-s3-sample   XS3Bucket   s3buckets.example.org/v1alpha1   19s
+```
+
+
