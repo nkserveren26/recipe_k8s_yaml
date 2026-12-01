@@ -31,6 +31,17 @@ kubectl get functions
 ## Composition Resource Definition の作成
 Composite Resource を利用するための API をここで定義。
 
+
+
+XRD が作成されたことを確認。
+　ESTABLISHED が True であればOK.
+```bash
+$ kubectl get xrd
+NAME                    ESTABLISHED   OFFERED   AGE
+s3buckets.example.org   True                    7m1s
+```
+
+
 ## Composition の作成
 Composite Resource の実装部分を担うのが Composition である。
 Composition 内で Composite Resource、つまり Managed Resource を定義していく。
