@@ -7,9 +7,6 @@ spec:
   names:
     kind: XS3Bucket
     plural: s3buckets
-  claimNames:
-    kind: S3Bucket
-    plural: s3bucket
   versions:
   - name: v1alpha1
     served: true
