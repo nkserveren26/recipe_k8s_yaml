@@ -107,3 +107,14 @@ composition-s3-sample   XS3Bucket   s3buckets.example.org/v1alpha1   19s
 ```
 
 
+## XR経由でS3バケットを作れるか確認
+
+・エラー
+```bash
+error: resource mapping not found for name: "my-s3-bucket" namespace: "default" from "xr-sample-bucket.yaml": no matches for kind "XS3Bucket" in version "s3buckets.example.org/v1alpha1"
+ensure CRDs are installed first
+```
+
+XR で指定する apiVersionが間違えていたことが原因。
+　誤：s3buckets.example.org/v1alpha1
+　正：example.org/v1alpha1

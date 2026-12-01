@@ -1,4 +1,4 @@
-apiVersion: s3buckets.example.org/v1alpha1
+apiVersion: example.org/v1alpha1
 kind: XS3Bucket
 metadata:
   name: my-s3-bucket
