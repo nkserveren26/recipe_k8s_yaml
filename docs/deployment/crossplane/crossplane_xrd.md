@@ -32,4 +32,51 @@ kubectl get functions
 Composite Resource を利用するための API をここで定義。
 
 ## Composition の作成
-ここで Composition Resource の具体的な中身を実装していく。
+Composite Resource の実装部分を担うのが Composition である。
+Composition 内で Composite Resource、つまり Managed Resource を定義していく。
+spec.compositeTypeRef で、Compostion に対応する Composition Resource Definition を指定する。
+　apiVersion で、対象の Composition Resource Definition のAPI パスを指定
+　kind で、対象の Composition Resource Definition で定義した kind を指定
+
+mode は Pipeline を指定。
+pipeline 配下で Managed Resource を定義していく。
+　functionRef で、この Composition で使用する Composition Function を指定
+　input 以下に、Managed Resource を定義していく
+　　patch-and-transform Function を使用する場合、kind に Resource を指定
+　　resources 配下に Managed Resource を実装
+　　　yaml 形式で記載する
+　　　patches 部分で、API 経由で受け取るパラメータの値と、Managed Resource のパラメータを紐づける
+
+```yaml
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: composition-s3-sample
+  labels:
+    crossplane.io/xrd: xs3bucket.s3bucket.example.org
+    provider: aws
+spec:
+  compositeTypeRef: 
+    apiVersion: s3buckets.example.org/v1alpha1
+    kind: XS3Bucket
+  mode: Pipeline
+  pipeline:
+    - step: patch-and-transform
+      functionRef:
+        name: function-patch-and-transform
+      input:
+        apiVersion: pt.fn.crossplane.io/v1beta1
+        kind: Resources
+        resources:
+          - name: s3bucket
+            base:
+              apiVersion: s3.aws.m.upbound.io/v1beta1
+              kind: Bucket
+              spec:
+                forProvider:
+                  region: ap-northeast-1
+            patches:
+              - type: FromCompositeFieldPath
+                fromFieldPath: spec.parameters.bucketName
+                toFieldPath: metadata.annotations[crossplane.io/external-name]
+```
