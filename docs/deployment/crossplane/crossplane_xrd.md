@@ -118,3 +118,40 @@ ensure CRDs are installed first
 XR で指定する apiVersionが間違えていたことが原因。
 　誤：s3buckets.example.org/v1alpha1
 　正：example.org/v1alpha1
+
+apiVersionを修正して再度 XR を Kubernetes に適用
+```bash
+kubectl apply -f xr-sample-bucket.yaml
+```
+
+XR は作成されたが S3 バケットは作成されていないことを確認。
+kubectl describe コマンドで XR リソースの詳細情報を確認したところ、以下のエラーが出ていることを確認。
+```
+referenced composition is not compatible with this composite resource
+```
+
+Composition を確認したところ、spec.compositeTypeRef.apiVersion に指定した XR の API Path が間違っていた。
+このフィールドは Immutable で変更不可なので、一旦 Compostion を削除し、再作成で対応。
+
+Composition を削除。
+```bash
+norio@kubenode:~$ kubectl delete composition composition-s3-sample
+composition.apiextensions.crossplane.io "composition-s3-sample" deleted
+```
+
+apiVersion を修正した Composition を再作成。
+```bash
+norio@kubenode:~/crossplane_s3$ kubectl apply -f composition-sample-bucket.yaml 
+composition.apiextensions.crossplane.io/composition-s3-sample created
+```
+
+XR を再度確認し、SYNCED と READY が True になっていることを確認。
+```bash
+norio@kubenode:~/crossplane_s3$ kubectl get xs3bucket
+NAME           SYNCED   READY   COMPOSITION             AGE
+my-s3-bucket   True     True    composition-s3-sample   32h
+```
+
+AWS コンソール画面にて、S3 バケットが作成されていることを確認。
+　バケット名は XR で指定した名前となっている。
+![alt text](image-1.png)
