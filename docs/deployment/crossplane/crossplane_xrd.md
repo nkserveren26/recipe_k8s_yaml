@@ -108,8 +108,13 @@ composition-s3-sample   XS3Bucket   s3buckets.example.org/v1alpha1   19s
 
 
 ## XR経由でS3バケットを作れるか確認
+XR は XRD で定義した API を実行することで作成される。
+API の実行は、XR のマニフェスト経由で行う。
 XR のマニフェストを作成。
 apiVersion に、XRD で定義した、この XR を作成する API のパスを指定
+spec.crossplane.compositionRef に、使用する Compositon を指定。
+spec.crossplane.parameters.bucketName に、作成するバケットの名前を指定する。
+
 ```yaml
 apiVersion: s3buckets.example.org/v1alpha1
 kind: XS3Bucket
