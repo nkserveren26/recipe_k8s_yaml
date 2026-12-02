@@ -108,7 +108,23 @@ composition-s3-sample   XS3Bucket   s3buckets.example.org/v1alpha1   19s
 
 
 ## XR経由でS3バケットを作れるか確認
+XR のマニフェストを作成。
+apiVersion に、XRD で定義した、この XR を作成する API のパスを指定
+```yaml
+apiVersion: s3buckets.example.org/v1alpha1
+kind: XS3Bucket
+metadata:
+  name: my-s3-bucket
+  namespace: default
+spec:
+  crossplane:
+    compositionRef:
+      name: composition-s3-sample
+  parameters:
+    bucketName: my-sample-bucket-kn1130
+```
 
+上記 XR を Kubernetes に適用しようとすると以下のエラーが出て失敗。
 ・エラー
 ```bash
 error: resource mapping not found for name: "my-s3-bucket" namespace: "default" from "xr-sample-bucket.yaml": no matches for kind "XS3Bucket" in version "s3buckets.example.org/v1alpha1"
@@ -130,7 +146,7 @@ kubectl describe コマンドで XR リソースの詳細情報を確認した�
 referenced composition is not compatible with this composite resource
 ```
 
-Composition を確認したところ、spec.compositeTypeRef.apiVersion に指定した XR の API Path が間違っていた。
+Composition を確認したところ、spec.compositeTypeRef.apiVersion に指定した XR の API Path が間違っていた（Compositon の方も間違った Path を指定していた）。
 このフィールドは Immutable で変更不可なので、一旦 Compostion を削除し、再作成で対応。
 
 Composition を削除。
