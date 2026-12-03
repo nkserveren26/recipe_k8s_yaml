@@ -44,7 +44,40 @@ Composite Resource のマニフェストや、Composition でAPIパスを指定�
 　spec.group/versions.name
 　上記 CRD の場合、バージョンが v1alpha1 の API を使って XR をデプロイする場合、XR のマニフェストと Composition には以下のAPIパスを指定する
 　　example.org/v1alpha1
+　APIで受け取るパラメータは schema.openAPIV3Schema.properties.spec.properties 以下で定義する。
+　　API内での指定が必須のパラメータにする場合、requierd に対象パラメータを指定する
 
+```yaml
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: s3buckets.example.org
+spec:
+  group: example.org
+  names:
+    kind: XS3Bucket
+    plural: s3buckets
+  versions:
+  - name: v1alpha1
+    served: true
+    referenceable: true
+    schema:
+      openAPIV3Schema: 
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              parameters:
+                type: object
+                properties:
+                  bucketName:
+                    type: string
+                required:
+                - bucketName
+            required:
+            - parameters
+```
 
 XRD が作成されたことを確認。
 　ESTABLISHED が True であればOK.
