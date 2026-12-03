@@ -29,8 +29,21 @@ kubectl get functions
 
 
 ## Composition Resource Definition の作成
-Composite Resource を利用するための API をここで定義。
+Composite Resource の外枠を定義するのが Composite Resource Definition。
+ここで、Composite Resource の以下を定義する。
+　Composite Resource を作成する API
+　　APIパス
+　　APIで受け取るパラメータ
+　Composite Resource 名
 
+spec.group でAPIパスのドメイン部分を定義。
+spec.versions 以下で API の中身を定義する。
+　ここには、バージョン別にAPIの中身を定義可能
+
+Composite Resource のマニフェストや、Composition でAPIパスを指定する際、以下の形で指定する。
+　spec.group/versions.name
+　上記 CRD の場合、バージョンが v1alpha1 の API を使って XR をデプロイする場合、XR のマニフェストと Composition には以下のAPIパスを指定する
+　　example.org/v1alpha1
 
 
 XRD が作成されたことを確認。
