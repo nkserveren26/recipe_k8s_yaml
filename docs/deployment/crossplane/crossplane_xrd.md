@@ -40,11 +40,8 @@ spec.group でAPIパスのドメイン部分を定義。
 spec.versions 以下で API の中身を定義する。
 　ここには、バージョン別にAPIの中身を定義可能
 
-Composite Resource のマニフェストや、Composition でAPIパスを指定する際、以下の形で指定する。
-　spec.group/versions.name
-　上記 CRD の場合、バージョンが v1alpha1 の API を使って XR をデプロイする場合、XR のマニフェストと Composition には以下のAPIパスを指定する
-　　example.org/v1alpha1
-　APIで受け取るパラメータは schema.openAPIV3Schema.properties.spec.properties 以下で定義する。
+
+APIで受け取るパラメータは schema.openAPIV3Schema.properties.spec.properties 以下で定義する。
 　　API内での指定が必須のパラメータにする場合、requierd に対象パラメータを指定する
 
 ```yaml
@@ -79,7 +76,12 @@ spec:
             - parameters
 ```
 
-XRD が作成されたことを確認。
+Composite Resource のマニフェストや、Composition でAPIパスを指定する際、以下の形で指定する。
+　spec.group/versions.name
+　上記 CRD の場合、バージョンが v1alpha1 の API を使って XR をデプロイする場合、XR のマニフェストと Composition には以下のAPIパスを指定する
+　　example.org/v1alpha1
+
+上記 CRD を Kubernetes に適用後、XRD が作成されたことを確認。
 　ESTABLISHED が True であればOK.
 ```bash
 $ kubectl get xrd
