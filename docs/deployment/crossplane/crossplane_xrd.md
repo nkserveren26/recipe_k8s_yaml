@@ -95,7 +95,7 @@ spec:
 ```
 
 Composite Resource  apiVersion や、Composition の `spec.compositeTypeRef.apiVersion` に、XRD で定義した API バージョン（`spec.group/versions.name`）を指定する。
-こうすることで、XR を作成した際、XRD で定義した API が実行され、この API に紐づく Composition が呼び出されてリソースが作られる。
+こうすることで、XR と Composition と XRD が紐づけられ、XR を作成した際、XRD で定義した API が実行され、この API に紐づく Composition が呼び出されてリソースが作られる。
 　上記 CRD の場合、API バージョンは `example.org/v1alpha1` である
 
 上記 CRD を Kubernetes に適用後、XRD が作成されたことを確認。
