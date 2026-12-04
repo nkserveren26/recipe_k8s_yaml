@@ -33,13 +33,31 @@ Composite Resource の外枠を定義するのが Composite Resource Definition�
 ここで、Composite Resource の以下を定義する。
 　Composite Resource を作成する API
 　　APIパス
+　　　/apis/以下のパス名を定義する
+　　　XRD で定義する XR のAPIパスは以下の様になる
+　　　　/apis/`spec.group`/`spec.versions[].name`
 　　APIで受け取るパラメータ
 　Composite Resource 名
 
-spec.group でAPIパスのドメイン部分を定義。
+metadata.name
+　XRD 自体の名前
+　このフィールドに指定する値は、`spec.names.plural`.`spec.group` にする必要がある
+
+spec.group：APIグループ名
 spec.versions 以下で API の中身を定義する。
 　ここには、バージョン別にAPIの中身を定義可能
+spec.versions[].name：APIバージョン
 
+
+
+Composite Resource 名は以下で定義する。
+　spec.names
+　　kind：XRを作成するときに指定するKind名
+　　plural：Kubernetes API で使うリソース名の複数形
+
+なお、spec.group と spec.names は変更不可。
+変更したい場合は XRD を再作成する必要がある。
+　
 
 APIで受け取るパラメータは schema.openAPIV3Schema.properties.spec.properties 以下で定義する。
 　　API内での指定が必須のパラメータにする場合、requierd に対象パラメータを指定する
@@ -76,10 +94,9 @@ spec:
             - parameters
 ```
 
-Composite Resource のマニフェストや、Composition でAPIパスを指定する際、以下の形で指定する。
-　spec.group/versions.name
-　上記 CRD の場合、バージョンが v1alpha1 の API を使って XR をデプロイする場合、XR のマニフェストと Composition には以下のAPIパスを指定する
-　　example.org/v1alpha1
+Composite Resource  apiVersion や、Composition の `spec.compositeTypeRef.apiVersion` に、XRD で定義した API バージョン（`spec.group/versions.name`）を指定する。
+こうすることで、XR を作成した際、XRD で定義した API が実行され、この API に紐づく Composition が呼び出されてリソースが作られる。
+　上記 CRD の場合、API バージョンは `example.org/v1alpha1` である
 
 上記 CRD を Kubernetes に適用後、XRD が作成されたことを確認。
 　ESTABLISHED が True であればOK.
