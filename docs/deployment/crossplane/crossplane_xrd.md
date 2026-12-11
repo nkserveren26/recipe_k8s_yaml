@@ -109,7 +109,7 @@ s3buckets.example.org   True                    7m1s
 
 ## Composition の作成
 Composite Resource の実装部分を担うのが Composition である。
-Composition 内で Composite Resource、つまり Managed Resource を定義していく。
+Composition 内で Composite Resource を定義していく。
 spec.compositeTypeRef で、Compostion に対応する Composition Resource Definition を指定する。
 　apiVersion で、対象の Composition Resource Definition のAPI パスを指定
 　kind で、対象の Composition Resource Definition で定義した kind を指定
