@@ -1,0 +1,29 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: ec2instance.example.org
+spec:
+  group: example.org
+  names:
+    kind: XEC2Instance
+    plural: ec2instances
+  versions:
+  - name: v1alpha1
+    served: true
+    referenceable: true
+    schema:
+      openAPIV3Schema: 
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              parameters:
+                type: object
+                properties:
+                  instanceName:
+                    type: string
+                required:
+                - instanceName
+            required:
+            - parameters
