@@ -1,13 +1,13 @@
 apiVersion: apiextensions.crossplane.io/v1
 kind: Composition
 metadata:
-  name: composition-s3-sample
+  name: composition-ec2-sample
   labels:
     crossplane.io/xrd: xec2instance.example.org
     provider: aws
 spec:
   compositeTypeRef: 
-    apiVersion: example.org/v1alpha1
+    apiVersion: compute.example.org/v1alpha1
     kind: XEC2Instance
   mode: Pipeline
   pipeline:

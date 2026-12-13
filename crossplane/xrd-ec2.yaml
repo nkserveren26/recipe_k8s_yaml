@@ -1,9 +1,9 @@
 apiVersion: apiextensions.crossplane.io/v2
 kind: CompositeResourceDefinition
 metadata:
-  name: ec2instance.example.org
+  name: ec2instances.compute.example.org
 spec:
-  group: example.org
+  group: compute.example.org
   names:
     kind: XEC2Instance
     plural: ec2instances
