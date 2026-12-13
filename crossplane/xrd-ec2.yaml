@@ -3,6 +3,7 @@ kind: CompositeResourceDefinition
 metadata:
   name: ec2instances.compute.example.org
 spec:
+  scope: Namespaced
   group: compute.example.org
   names:
     kind: XEC2Instance
