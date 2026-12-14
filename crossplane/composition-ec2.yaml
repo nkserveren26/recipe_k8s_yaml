@@ -21,7 +21,7 @@ spec:
         resources:
           - name: ec2instance
             base:
-              apiVersion: s3.aws.m.upbound.io/v1beta1
+              apiVersion: ec2.aws.m.upbound.io/v1beta1
               kind: Instance
               spec:
                 forProvider:
