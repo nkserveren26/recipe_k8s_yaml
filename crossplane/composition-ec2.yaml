@@ -19,6 +19,20 @@ spec:
         apiVersion: pt.fn.crossplane.io/v1beta1
         kind: Resources
         resources:
+          - name: ec2securitygroup
+            base:
+              apiVersion: ec2.aws.m.upbound.io/v1beta1
+              kind: SecurityGroup
+              metadata:
+                name: ec2-SecurityGroup
+                namespace: default
+              spec:
+                forProvider:
+                  ami: ami-0a3f6c502af3b1a05
+                  rootBlockDevice:
+                    volumeSize: 30
+                  instanceType: t2.micro
+                  subnetId: subnet-061a555fe6a3a4a18
           - name: ec2instance
             base:
               apiVersion: ec2.aws.m.upbound.io/v1beta1
