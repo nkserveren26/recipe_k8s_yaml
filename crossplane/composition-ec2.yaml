@@ -31,7 +31,28 @@ spec:
                   description: Allow TLS traffic
                   name: ec2-SecurityGroup-kn
                   vpcId: vpc-0dfd4f66c1a501c85
-          
+          - name: ec2iamrole
+            base:
+              apiVersion: iam.aws.m.upbound.io/v1beta1
+              kind: InstanceProfile
+              metadata:
+                name: ec2-iam-role
+                namespace: default
+              spec:
+                forProvider:
+                  assumeRolePolicy: |
+                    {
+                      "Version": "2012-10-17",
+                      "Statement": [
+                        {
+                          "Effect": "Allow",
+                          "Principal": {
+                            "Service": "ec2.amazonaws.com"
+                          },
+                          "Action": "sts:AssumeRole"
+                        }
+                      ]
+                    }
           - name: ec2instanceprofile
             base:
               apiVersion: iam.aws.m.upbound.io/v1beta1
