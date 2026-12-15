@@ -28,15 +28,16 @@ spec:
                 namespace: default
               spec:
                 forProvider:
-                  ami: ami-0a3f6c502af3b1a05
-                  rootBlockDevice:
-                    volumeSize: 30
-                  instanceType: t2.micro
-                  subnetId: subnet-061a555fe6a3a4a18
+                  description: Allow TLS traffic
+                  name: ec2-SecurityGroup-kn
+                  vpcId: vpc-0dfd4f66c1a501c85
           - name: ec2instance
             base:
               apiVersion: ec2.aws.m.upbound.io/v1beta1
               kind: Instance
+              metadata:
+                name: ec2-Instance-kn
+                namespace: default
               spec:
                 forProvider:
                   ami: ami-0a3f6c502af3b1a05
