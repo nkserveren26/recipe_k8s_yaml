@@ -77,6 +77,7 @@ spec:
                   rootBlockDevice:
                     volumeSize: 30
                   instanceType: t2.micro
+                  iamInstanceProfile: ec2-InstanceProfile
                   subnetId: subnet-061a555fe6a3a4a18
             patches:
               - type: FromCompositeFieldPath
