@@ -89,7 +89,7 @@ spec:
                   iamInstanceProfile: ec2-instanceprofile
                   subnetId: subnet-061a555fe6a3a4a18
                   vpcSecurityGroupIdRefs:
-                    name: ec2-securitygroup
+                  - name: ec2-securitygroup
                 providerConfigRef:
                   kind: ProviderConfig
                   name: default
