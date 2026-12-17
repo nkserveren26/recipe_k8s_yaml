@@ -87,6 +87,7 @@ spec:
                     volumeSize: 30
                   instanceType: t2.micro
                   iamInstanceProfile: ec2-instanceprofile
+                  region: ap-northeast-1
                   subnetId: subnet-061a555fe6a3a4a18
                   vpcSecurityGroupIdRefs:
                   - name: ec2-securitygroup
