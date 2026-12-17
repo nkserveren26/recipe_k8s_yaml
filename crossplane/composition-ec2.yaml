@@ -24,7 +24,7 @@ spec:
               apiVersion: ec2.aws.m.upbound.io/v1beta1
               kind: SecurityGroup
               metadata:
-                name: ec2-securityGroup
+                name: ec2-securitygroup
                 namespace: default
               spec:
                 forProvider:
@@ -37,7 +37,7 @@ spec:
           - name: ec2iamrole
             base:
               apiVersion: iam.aws.m.upbound.io/v1beta1
-              kind: InstanceProfile
+              kind: Role
               metadata:
                 name: ec2-iam-role
                 namespace: default
@@ -64,7 +64,7 @@ spec:
               apiVersion: iam.aws.m.upbound.io/v1beta1
               kind: InstanceProfile
               metadata:
-                name: ec2-instanceProfile
+                name: ec2-instanceprofile
                 namespace: default
               spec:
                 forProvider:
@@ -86,8 +86,10 @@ spec:
                   rootBlockDevice:
                     volumeSize: 30
                   instanceType: t2.micro
-                  iamInstanceProfile: ec2-InstanceProfile
+                  iamInstanceProfile: ec2-instanceprofile
                   subnetId: subnet-061a555fe6a3a4a18
+                  vpcSecurityGroupIdRefs:
+                    name: ec2-securitygroup
                 providerConfigRef:
                   kind: ProviderConfig
                   name: default
