@@ -24,7 +24,7 @@ spec:
               apiVersion: ec2.aws.m.upbound.io/v1beta1
               kind: SecurityGroup
               metadata:
-                name: ec2-SecurityGroup
+                name: ec2-securityGroup
                 namespace: default
               spec:
                 forProvider:
@@ -64,7 +64,7 @@ spec:
               apiVersion: iam.aws.m.upbound.io/v1beta1
               kind: InstanceProfile
               metadata:
-                name: ec2-InstanceProfile
+                name: ec2-instanceProfile
                 namespace: default
               spec:
                 forProvider:
@@ -78,7 +78,7 @@ spec:
               apiVersion: ec2.aws.m.upbound.io/v1beta1
               kind: Instance
               metadata:
-                name: ec2-Instance-kn
+                name: ec2-instance-kn
                 namespace: default
               spec:
                 forProvider:
