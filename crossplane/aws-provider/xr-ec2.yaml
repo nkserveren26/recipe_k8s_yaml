@@ -1,0 +1,11 @@
+apiVersion: compute.example.org/v1alpha1
+kind: XEC2Instance
+metadata:
+  name: my-ec2-instance-kn
+  namespace: default
+spec:
+  crossplane:
+    compositionRef:
+      name: composition-ec2-sample
+  parameters:
+    instanceName: my-sample-ec2-kn1218
