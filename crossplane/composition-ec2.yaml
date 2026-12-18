@@ -30,6 +30,7 @@ spec:
                 forProvider:
                   description: Allow TLS traffic
                   name: ec2-SecurityGroup-kn
+                  region: ap-northeast-1
                   vpcId: vpc-0dfd4f66c1a501c85
                 providerConfigRef:
                   kind: ProviderConfig
